@@ -1,0 +1,45 @@
+<div class="matrix-modal" *ngIf="!hasChosenToday()">
+    <div class="matrix-overlay"></div>
+
+    <div class="matrix-content">
+        <h2 class="matrix-title">FAÇA A SUA ESCOLHA</h2>
+
+        <div class="cards-container" [class.has-chosen]="choice() !== null">
+
+            <!-- CARTA VERMELHA -->
+            <div class="matrix-card red-pill" [class.selected]="choice() === 'red'"
+                [class.fade-out]="choice() === 'blue'" (click)="selectPill('red')">
+                <div class="card-border"></div>
+                <div class="card-inner">
+                    <span class="card-number">#{{ numberRed() }}</span>
+                    <img [src]="imageRed()" [alt]="nameRed()" class="card-image" />
+                    <div class="card-info">
+                        <h3 class="card-name">{{ nameRed() }}</h3>
+                        <p class="card-phrase">{{ phraseRed() }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARTA AZUL -->
+            <div class="matrix-card blue-pill" [class.selected]="choice() === 'blue'"
+                [class.fade-out]="choice() === 'red'" (click)="selectPill('blue')">
+                <div class="card-border"></div>
+                <div class="card-inner">
+                    <span class="card-number">#{{ numberBlue() }}</span>
+                    <img [src]="imageBlue()" [alt]="nameBlue()" class="card-image" />
+                    <div class="card-info">
+                        <h3 class="card-name">{{ nameBlue() }}</h3>
+                        <p class="card-phrase">{{ phraseBlue() }}</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-actions" *ngIf="choice() !== null">
+            <button class="matrix-btn confirm-btn" (click)="confirmChoice()">Confirmar Destino</button>
+            <button class="matrix-btn reset-btn" (click)="resetChoice()">Mudar de Ideia</button>
+        </div>
+
+    </div>
+</div>
